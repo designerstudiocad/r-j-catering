@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A catering booking record synchronized in real-time across devices.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "Date of event formatted as YYYY-MM-DD"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["hibachi", "oaxacan", "mexican"],
+          "description": "Catering culinary brand or category"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer contact phone number"
+        },
+        "time": {
+          "type": "string",
+          "description": "Event start time"
+        },
+        "eventType": {
+          "type": "string",
+          "description": "Type of event (Birthday, Wedding, Backyard Party, etc.)"
+        },
+        "guestCount": {
+          "type": "number",
+          "description": "Number of guests"
+        },
+        "depositStatus": {
+          "type": "string",
+          "enum": ["paid", "pending", "none"],
+          "description": "Deposit status"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Special requests and notes"
+        },
+        "addedBy": {
+          "type": "string",
+          "description": "Free text name of partner/host who added the booking"
+        }
+      },
+      "required": ["date", "customerName", "phone", "time", "guestCount"]
+    },
+    "BlockedSlot": {
+      "title": "BlockedSlot",
+      "description": "Host-blocked date or time range slot.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "endTime": { "type": "string" },
+        "reason": { "type": "string" },
+        "brand": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Collection of catering bookings synchronized live"
+    },
+    "/blockedSlots/{slotId}": {
+      "schema": "BlockedSlot",
+      "description": "Collection of blocked calendar slots"
+    }
+  }
+}

@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700;800&family=Playball&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-brand: "Cinzel", serif;
+  --font-script: "Playball", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-terracotta: #D46A43;
+  --color-terracotta-light: #F2C0AF;
+  --color-terracotta-dark: #C15B38;
+  --color-chili: #C54C34;
+  --color-chili-dark: #962F1D;
+  --color-cactus: #608556;
+  --color-cactus-light: #8BAF80;
+  --color-cactus-dark: #3B5335;
+  --color-cream: #1C1A19;       /* Rich dark charcoal-slate for cards and element surfaces */
+  --color-cream-light: #100C0B; /* Deepest obsidian warm black for overall background */
+  --color-sand: #25201E;        /* Warm slate-brown accent for buttons / filter panels */
+  --color-sand-dark: #3B322F;   /* Subtle dark division border */
+  --color-charcoal: #F5EFEB;    /* Radiant warm soft cream-white for headlines and main content */
+  --color-charcoal-light: #C4BBB4;/* Elegant muted text for descriptions and secondary labels */
+  --color-gold: #DCAE60;        /* Lustrous warm metallic Oaxacan gold */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  body {
+    background-color: var(--color-cream-light);
+    color: var(--color-charcoal);
+  }
+}
+
+/* Custom continuous wave or zigzag patterned divider */
+.pattern-ikat {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(45deg, var(--color-sand) 25%, transparent 25%), 
+    linear-gradient(-45deg, var(--color-sand) 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, var(--color-sand) 75%), 
+    linear-gradient(-45deg, transparent 75%, var(--color-sand) 75%);
+}
+
+.bg-grid-lace {
+  background-size: 40px 40px;
+  background-image: 
+    radial-gradient(circle, var(--color-sand) 1px, transparent 1px);
+}
+
+.text-outline-thin {
+  text-shadow: 
+    -1.5px -1.5px 0 #000,  
+     1.5px -1.5px 0 #000,  
+    -1.5px  1.5px 0 #000,  
+     1.5px  1.5px 0 #000,  
+    -1.5px  0px 0 #000,  
+     1.5px  0px 0 #000,  
+     0px -1.5px 0 #000,  
+     0px  1.5px 0 #000,
+     1px 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* Custom scrollbar utility for independent scrolling panes */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(37, 32, 30, 0.4);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(212, 106, 67, 0.5);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 106, 67, 0.85);
+}
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 106, 67, 0.5) rgba(37, 32, 30, 0.4);
+}
+
+/* ==========================================================================
+   Accessibility Widget Styles (WCAG 2.1 AAA & ADA Compliance)
+   ========================================================================== */
+
+/* 1. Text Size Scaling */
+html.font-size-sm {
+  font-size: 90% !important;
+}
+html.font-size-lg {
+  font-size: 115% !important;
+}
+html.font-size-xl {
+  font-size: 130% !important;
+}
+
+/* 2. Force Link Underlines */
+html.underline-links a,
+html.underline-links button[role="link"],
+html.underline-links nav button,
+html.underline-links footer a,
+html.underline-links footer button {
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+  text-decoration-thickness: 2px !important;
+}
+
+/* 3. High Contrast Mode (WCAG AAA 7:1 Contrast Ratio) */
+html.high-contrast body {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.high-contrast .bg-cream-light,
+html.high-contrast .bg-cream,
+html.high-contrast .bg-sand,
+html.high-contrast .bg-stone-900,
+html.high-contrast .bg-neutral-900,
+html.high-contrast .bg-neutral-950 {
+  background-color: #000000 !important;
+}
+
+html.high-contrast * {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+html.high-contrast .text-charcoal-light,
+html.high-contrast .text-stone-300,
+html.high-contrast .text-stone-400,
+html.high-contrast .text-stone-500 {
+  color: #FFFFFF !important;
+}
+
+html.high-contrast a,
+html.high-contrast .text-terracotta,
+html.high-contrast .text-terracotta-light,
+html.high-contrast .text-gold,
+html.high-contrast .text-cactus-light {
+  color: #FFE600 !important;
+}
+
+html.high-contrast button:not([class*="bg-transparent"]):not([id="accessibility-panel"] button) {
+  border: 2px solid #FFFFFF !important;
+}
+
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+html.high-contrast input::placeholder,
+html.high-contrast textarea::placeholder {
+  color: #DDDDDD !important;
+}
+
+
+
+

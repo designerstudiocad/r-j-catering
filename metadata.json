@@ -1,0 +1,6 @@
+{
+  "name": "R&J Catering",
+  "description": "Authentic Oaxacan and Hibachi catering based in Santa Maria, California, featuring custom catering booking and quote requests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

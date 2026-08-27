@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+.git
+.DS_Store
+*.log
+Screenshot 2026*.png
+Condiment.png
+IMG_0362-1.jpeg
